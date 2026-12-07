@@ -10,6 +10,6 @@ namespace app.Models
         public required int QuantityAvailable { get; init; }
 
         public override string ToString() =>
-            $"{GetShortGuid()} {Name} | {Category.GetDisplayName()} | {Price:C2} | na stanju: {QuantityAvailable}";
+            $"{base.ToString()} {Name} | {Category.GetDisplayName()} | {Price:C2} | na stanju: {QuantityAvailable}";
     }
 }

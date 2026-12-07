@@ -14,5 +14,8 @@
         {
             return Guid.ToString()[..8];
         }
+
+        public override string ToString() =>
+            $"{GetShortGuid()}";
     }
 }
