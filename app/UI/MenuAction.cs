@@ -1,4 +1,4 @@
-﻿namespace Internship_3_OOP
+﻿namespace app.UI
 {
     internal enum MenuAction
     {

@@ -1,6 +1,4 @@
-﻿using app.UI;
-
-namespace Internship_3_OOP
+﻿namespace app.UI
 {
     internal sealed record MenuContext
     {
