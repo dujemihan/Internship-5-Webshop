@@ -12,7 +12,25 @@ namespace app
                 Name = "Tipkovnica K120",
                 Category = Models.Enums.Category.Peripherals,
                 Price = 24.99m,
-                QuantityAvailable = 20
+                QuantityAvailable = 15
+            });
+
+            ProductServices.Products.Add(new Product
+            {
+                Name = "Miš M185",
+                Category = Models.Enums.Category.Peripherals,
+                Price = 19.99m,
+                QuantityAvailable = 13
+            });
+
+            OrderServices.Orders.Add(new Order
+            {
+                CustomerName = "Ana Anić",
+                Items = new Dictionary<Product, int>
+                {
+                    [ProductServices.Products[0]] = 5,
+                    [ProductServices.Products[1]] = 2
+                }
             });
         }
     }
