@@ -17,30 +17,34 @@ namespace app.UI
                 Console.WriteLine($"{i + 1}. {list[i]}");
         }
 
-        public static T SelectFromList<T>(IList<T> list,
-            string prompt = "Unesite odabir",
+        public static bool TrySelectFromList<T>(IList<T> list, out T? result,
+            string prompt = "Unesite odabir") where T : class
+        {
+            if (list.Count == 0)
+                throw new Exception("Nema ničeg za izabrati!");
+
+            var choice = ReadOptional<int>(prompt);
+            if (choice == default)
+            {
+                result = default;
+                return false;
+            }
+            result = list.ElementAtOrDefault(choice - 1);
+
+            return result != default;
+        }
+
+        public static T SelectFromList<T>(IList<T> list, string prompt = "Unesite odabir",
             string invalidMsg = "Molimo unesite valjan odabir!") where T : class
         {
-            var count = list.Count;
-            T? element;
-
-            if (count == 0)
-                throw new Exception("Nema ničeg za izabrati!");
+            T? result;
 
             PrintList(list);
 
-            if (count == 1)
-            {
-                element = list.ElementAt(0);
-                return element;
-            }
+            while (!TrySelectFromList(list, out result, prompt)) ;
+                Console.WriteLine(invalidMsg);
 
-            do
-            {
-                element = list.ElementAtOrDefault(ReadRequired<int>(prompt, invalidMsg) - 1);
-            } while (element == default);
-
-            return element;
+            return result!;
         }
 
         public static void WaitForKey()
