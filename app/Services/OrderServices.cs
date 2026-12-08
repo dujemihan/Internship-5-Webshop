@@ -1,4 +1,5 @@
 ﻿using app.Models;
+using app.Models.Enums;
 using app.UI;
 
 namespace app.Services
@@ -18,7 +19,7 @@ namespace app.Services
                     return MenuAction.PauseAndStay;
                 }),
                 ['2'] = new MenuItem("Nova narudžba", _ => AddNewOrder()),
-                ['3'] = new MenuItem("Promjena statusa narudžbe", _ => throw new NotImplementedException()),
+                ['3'] = new MenuItem("Promjena statusa narudžbe", _ => ChangeOrderStatus()),
                 ['4'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
             }, "Izbornik narudžbi");
 
@@ -69,6 +70,40 @@ namespace app.Services
                 Console.WriteLine("Narudžba uspješno dodana.");
             }
 
+            return MenuAction.PauseAndStay;
+        }
+
+        private static MenuAction ChangeOrderStatus()
+        {
+            Console.Clear();
+
+            var eligibleOrders = Orders.Where(o => o.Status is not OrderStatus.Canceled and not OrderStatus.Delivered).ToList();
+            if (eligibleOrders.Count == 0)
+            {
+                Console.WriteLine("Nema narudžbi u obradi ili dostavi!");
+                return MenuAction.PauseAndStay;
+            }
+
+            MenuUtils.PrintList(eligibleOrders);
+            if (!MenuUtils.TrySelectFromList(eligibleOrders, out Order? order,
+                "Odaberite narudžbu za promjenu statusa (prazno = odustajanje)"))
+                return MenuAction.PauseAndStay;
+
+            var status = MenuUtils.ReadRequiredEnum<OrderStatus>("Unesite novi status", "Molimo unesite ispravni status!");
+            order?.Status = status;
+
+            if (!MenuUtils.IsPromptPositive("Želite li promijeniti status narudžbe?"))
+                return MenuAction.PauseAndStay;
+
+            if (status == OrderStatus.Canceled)
+            {
+                foreach (var item in order!.Items)
+                {
+                    item.Key.QuantityAvailable += item.Value;
+                }
+            }
+
+            Console.WriteLine("Status narudžbe uspješno promijenjen.");
             return MenuAction.PauseAndStay;
         }
     }
