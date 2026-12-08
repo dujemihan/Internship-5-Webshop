@@ -21,7 +21,7 @@ namespace app.Services
                 ['2'] = new MenuItem("Dodavanje proizvoda", AddNewProduct),
                 ['3'] = new MenuItem("Pretraživanje proizvoda", _ => throw new NotImplementedException()),
                 ['4'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
-            }, "Izbornik proizvoda");
+            }, "Proizvodi");
 
             return menu.Run();
         }
