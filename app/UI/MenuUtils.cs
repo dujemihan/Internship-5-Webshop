@@ -4,23 +4,34 @@ namespace app.UI
 {
     internal static class MenuUtils
     {
+        public static void PrintList<T>(IList<T> list) where T : class
+        {
+            var count = list.Count;
+
+            if (count == 0)
+                throw new Exception("Lista je prazna!");
+
+            for (int i = 0; i < count; i++)
+                Console.WriteLine($"{i + 1}. {list[i]}");
+        }
+
         public static T SelectFromList<T>(IList<T> list,
             string prompt = "Unesite odabir",
             string invalidMsg = "Molimo unesite valjan odabir!") where T : class
         {
-            if (list.Count == 0)
+            var count = list.Count;
+            T? element;
+
+            if (count == 0)
                 throw new Exception("Nema ničeg za izabrati!");
 
-            T? element;
-            if (list.Count == 1)
+            PrintList(list);
+
+            if (count == 1)
             {
                 element = list.ElementAt(0);
-                Console.WriteLine(element);
                 return element;
             }
-
-            for (int i = 0; i < list.Count; i++)
-                Console.WriteLine($"{i + 1}. {list[i]}");
 
             do
             {
