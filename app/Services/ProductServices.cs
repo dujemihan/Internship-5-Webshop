@@ -19,7 +19,7 @@ namespace app.Services
                     return MenuAction.PauseAndStay;
                 }),
                 ['2'] = new MenuItem("Dodavanje proizvoda", _ => AddNewProduct()),
-                ['3'] = new MenuItem("Pretraživanje proizvoda", _ => throw new NotImplementedException()),
+                ['3'] = new MenuItem("Pretraživanje proizvoda", _ => SearchProducts()),
                 ['4'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
             }, "Proizvodi");
 
@@ -51,6 +51,32 @@ namespace app.Services
             }
 
             return MenuAction.PauseAndStay;
+        }
+
+        public static MenuAction SearchProducts()
+        {
+            var menu = new Menu(new Dictionary<char, MenuItem>
+            {
+                ['1'] = new MenuItem("Pretraživanje po nazivu", _ =>
+                {
+                    Console.Clear();
+                    var name = MenuUtils.ReadRequiredString("Unesite naziv proizvoda za pretraživanje", "Molimo unesite naziv!");
+                    var results = Products.Where(p => p.Name.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
+                    MenuUtils.PrintList(results);
+                    return MenuAction.PauseAndStay;
+                }),
+                ['2'] = new MenuItem("Pretraživanje po kategoriji", _ =>
+                {
+                    Console.Clear();
+                    var category = MenuUtils.ReadRequiredEnum<Category>("Unesite kategoriju proizvoda za pretraživanje", "Molimo unesite kategoriju!");
+                    var results = Products.Where(p => p.Category == category).ToList();
+                    MenuUtils.PrintList(results);
+                    return MenuAction.PauseAndStay;
+                }),
+                ['3'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
+            }, "Pretraživanje proizvoda");
+
+            return menu.Run();
         }
     }
 }
