@@ -11,6 +11,8 @@ namespace app
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
 
+            Seed.SeedLists();
+
             var menu = new Menu(new Dictionary<char, MenuItem>
             {
                 ['1'] = new MenuItem("Proizvodi", _ => ProductServices.StartProductsMenu()),
