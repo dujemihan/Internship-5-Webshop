@@ -16,6 +16,6 @@
         }
 
         public override string ToString() =>
-            $"{GetShortGuid()}";
+            $"[{GetShortGuid()}]";
     }
 }
