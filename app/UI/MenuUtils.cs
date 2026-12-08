@@ -1,4 +1,6 @@
-﻿namespace app.UI
+﻿using app.Models.Enums;
+
+namespace app.UI
 {
     internal static class MenuUtils
     {
@@ -93,8 +95,13 @@
         public static T ReadRequiredEnum<T>(string prompt, string? invalidMsg = null) where T : struct, Enum
         {
             T ret;
+            var enumValues = Enum.GetValues<T>();
+            var enumNames = new string[enumValues.Length];
 
-            Console.WriteLine($"Moguće vrijednosti: {string.Join(',', Enum.GetValues<T>())}");
+            for (int i = 0; i < enumValues.Length; i++)
+                enumNames[i] = enumValues[i].GetDisplayName();
+
+            Console.WriteLine($"Moguće vrijednosti: {string.Join(',', enumNames)}");
             while (!(Enum.TryParse(ReadRequiredString(prompt, invalidMsg), true, out ret) &&
                 Enum.IsDefined(ret)))
             {
