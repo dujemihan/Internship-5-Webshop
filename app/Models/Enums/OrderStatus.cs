@@ -11,6 +11,6 @@ namespace app.Models.Enums
         [Display(Name = "Dostavljeno")]
         Delivered,
         [Display(Name = "Otkazano")]
-        Canceled
+        Cancelled
     }
 }

@@ -77,7 +77,7 @@ namespace app.Services
         {
             Console.Clear();
 
-            var eligibleOrders = Orders.Where(o => o.Status is not OrderStatus.Canceled and not OrderStatus.Delivered).ToList();
+            var eligibleOrders = Orders.Where(o => o.Status is not OrderStatus.Cancelled and not OrderStatus.Delivered).ToList();
             if (eligibleOrders.Count == 0)
             {
                 Console.WriteLine("Nema narudžbi u obradi ili dostavi!");
@@ -95,7 +95,7 @@ namespace app.Services
             if (!MenuUtils.IsPromptPositive("Želite li promijeniti status narudžbe?"))
                 return MenuAction.PauseAndStay;
 
-            if (status == OrderStatus.Canceled)
+            if (status == OrderStatus.Cancelled)
             {
                 foreach (var item in order!.Items)
                 {
