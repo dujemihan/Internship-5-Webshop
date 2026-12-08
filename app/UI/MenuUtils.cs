@@ -1,4 +1,6 @@
 ﻿using app.Models.Enums;
+using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 
 namespace app.UI
 {
@@ -103,7 +105,26 @@ namespace app.UI
             return T.TryParse(ReadOptionalString(prompt), null, out var ret) ? ret : fallback;
         }
 
-        public static T ReadRequiredEnum<T>(string prompt, string? invalidMsg = null) where T : struct, Enum
+        private static bool TryParseEnumByDisplayName<T>(string name, out T result) where T : struct, Enum
+        {
+            foreach (var field in typeof(T).GetFields(BindingFlags.Public | BindingFlags.Static))
+            {
+                var attrib = field.GetCustomAttribute<DisplayAttribute>();
+
+                if (string.Equals(attrib?.Name, name, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(field.Name, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    result = (T)field.GetValue(null)!;
+                    return true;
+                }
+            }
+
+            result = default;
+            return false;
+        }
+
+        public static T ReadRequiredEnum<T>(string prompt, string? invalidMsg = "Molimo unesite ispravnu vrijednost!")
+            where T : struct, Enum
         {
             T ret;
             var enumValues = Enum.GetValues<T>();
@@ -113,7 +134,7 @@ namespace app.UI
                 enumNames[i] = enumValues[i].GetDisplayName();
 
             Console.WriteLine($"Moguće vrijednosti: {string.Join(',', enumNames)}");
-            while (!(Enum.TryParse(ReadRequiredString(prompt, invalidMsg), true, out ret) &&
+            while (!(TryParseEnumByDisplayName(ReadRequiredString(prompt, invalidMsg), out ret) &&
                 Enum.IsDefined(ret)))
             {
                 Console.WriteLine(invalidMsg);
