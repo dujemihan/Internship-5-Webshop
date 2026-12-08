@@ -1,10 +1,24 @@
-﻿namespace app
+﻿using app.UI;
+using app.Services;
+using System.Text;
+
+namespace app
 {
-    internal class Program
+    internal static class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
-            Console.WriteLine("Hello, World!");
+            Console.InputEncoding = Encoding.UTF8;
+            Console.OutputEncoding = Encoding.UTF8;
+
+            var menu = new Menu(new Dictionary<char, MenuItem>
+            {
+                ['1'] = new MenuItem("Proizvodi", _ => ProductServices.StartProductsMenu()),
+                ['2'] = new MenuItem("Narudžbe", _ => OrderServices.StartOrdersMenu()),
+                ['3'] = new MenuItem("Izlaz", _ => MenuAction.Exit)
+            }, "Glavni izbornik");
+
+            menu.Run();
         }
     }
 }
