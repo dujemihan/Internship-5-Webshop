@@ -5,7 +5,7 @@ namespace app.Models
     internal class Order : Entity
     {
         public required string CustomerName { get; init; }
-        public Dictionary<Product, int> Products { get; set; } = [];
+        public Dictionary<Product, int> Items { get; set; } = [];
         public OrderStatus Status { get; set; } = OrderStatus.Processing;
 
         public override string ToString()
@@ -13,13 +13,13 @@ namespace app.Models
             decimal subtotal = 0.0m;
             int count = 0;
 
-            foreach (var product in Products)
+            foreach (var item in Items)
             {
-                subtotal += product.Key.Price * product.Value;
+                subtotal += item.Key.Price * item.Value;
                 count++;
             }
 
-            return $"{base.ToString()} {CustomerName} | {count} stavke | {subtotal:C2} | {CreationTime:D} | {Status.GetDisplayName()}";
+            return $"{base.ToString()} {CustomerName} | {count} stavke | {subtotal:C2} | {CreationTime:d} | {Status.GetDisplayName()}";
         }
     }
 }
