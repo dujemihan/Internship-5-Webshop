@@ -95,7 +95,12 @@
             T ret;
 
             Console.WriteLine($"Moguće vrijednosti: {string.Join(',', Enum.GetValues<T>())}");
-            while (!Enum.TryParse(ReadRequiredString(prompt, invalidMsg), true, out ret)) ;
+            while (!(Enum.TryParse(ReadRequiredString(prompt, invalidMsg), true, out ret) &&
+                Enum.IsDefined(ret)))
+            {
+                Console.WriteLine(invalidMsg);
+            }
+
             return ret;
         }
 
