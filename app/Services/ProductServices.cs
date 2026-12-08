@@ -11,7 +11,12 @@ namespace app.Services
         {
             var menu = new Menu(new Dictionary<char, MenuItem>
             {
-                ['1'] = new MenuItem("Prikaz svih proizvoda", _ => throw new NotImplementedException()),
+                ['1'] = new MenuItem("Prikaz svih proizvoda", _ =>
+                {
+                    Console.Clear();
+                    MenuUtils.PrintList(Products);
+                    return MenuAction.PauseAndStay;
+                }),
                 ['2'] = new MenuItem("Dodavanje proizvoda", _ => throw new NotImplementedException()),
                 ['3'] = new MenuItem("Pretraživanje proizvoda", _ => throw new NotImplementedException()),
                 ['4'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
