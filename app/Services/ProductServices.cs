@@ -18,7 +18,7 @@ namespace app.Services
                     MenuUtils.PrintList(Products);
                     return MenuAction.PauseAndStay;
                 }),
-                ['2'] = new MenuItem("Dodavanje proizvoda", AddNewProduct),
+                ['2'] = new MenuItem("Dodavanje proizvoda", _ => AddNewProduct()),
                 ['3'] = new MenuItem("Pretraživanje proizvoda", _ => throw new NotImplementedException()),
                 ['4'] = new MenuItem("Povratak na prethodni izbornik", _ => MenuAction.Exit)
             }, "Proizvodi");
