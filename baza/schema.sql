@@ -13,9 +13,12 @@ create table customer (
 create table product (
 	id bigint generated always as identity primary key,
 	name text not null,
+	brand text not null,
+	description text,
 	category category not null default 'other',
-	count int not null default 20,
-	unique (name)
+	count int not null check(count > 0),
+	price decimal(10, 2) not null check(price > 0),
+	unique (brand, name)
 );
 
 create table shop_order (
