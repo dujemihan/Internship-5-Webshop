@@ -8,3 +8,11 @@ left join order_product op on op.order_id = o.id
 left join product p on op.product_id = p.id
 group by c.name, c.surname, o.id
 order by iznos_narudzbe desc;
+
+select
+	p.*,
+	coalesce(sum(op.count), 0) as prodana_kolicina
+from product p
+left join order_product op on op.product_id = p.id
+group by p.id
+order by prodana_kolicina desc;
