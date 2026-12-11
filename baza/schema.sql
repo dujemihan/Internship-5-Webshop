@@ -31,7 +31,25 @@ create table shop_order (
 create table order_product (
 	order_id bigint not null,
 	product_id bigint not null,
+	count int not null,
 	foreign key (order_id) references shop_order(id),
 	foreign key (product_id) references product(id),
 	primary key (order_id, product_id)
 );
+
+create or replace function subtract_count_fn ()
+returns trigger
+as $$
+begin
+	update product
+	set count = count - new.count
+	where product.id = new.product_id;
+
+	return new;
+end;
+$$ language plpgsql;
+
+create or replace trigger subtract_count
+before insert on order_product
+for each row
+execute function subtract_count_fn ();
