@@ -32,5 +32,6 @@ group by p.id
 order by prodana_kolicina desc;
 
 select c.id, c.surname, c.name,
-customer_total_value(c.id)
-from customer c;
+customer_total_value(c.id) as ukupna_vrijednost
+from customer c
+order by ukupna_vrijednost desc;
