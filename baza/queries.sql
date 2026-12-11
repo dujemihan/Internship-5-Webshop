@@ -35,3 +35,25 @@ select c.id, c.surname, c.name,
 customer_total_value(c.id) as ukupna_vrijednost
 from customer c
 order by ukupna_vrijednost desc;
+
+create index idx_order_timestamp on shop_order (created_on);
+
+explain (analyze, verbose) select * from shop_order
+where extract(year from created_on) = 2025;
+
+explain (analyze, verbose) select * from shop_order
+where created_on >= '2025-01-01' and created_on < '2026-01-01';
+
+explain (analyze, verbose)
+select p.name, p.brand,
+(select count(*) from order_product op
+where op.product_id = p.id) as broj_prodaja
+from product p
+order by broj_prodaja desc;
+
+explain (analyze, verbose)
+select p.name, p.brand, count(p.id) as broj_prodaja
+from product p
+inner join order_product op on op.product_id = p.id
+group by p.id, p.name
+order by broj_prodaja desc;
