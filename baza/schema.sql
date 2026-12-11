@@ -31,6 +31,7 @@ create table shop_order (
 create table order_product (
 	order_id bigint not null,
 	product_id bigint not null,
+	price_per_unit decimal(10, 2) not null,
 	count int not null,
 	foreign key (order_id) references shop_order(id),
 	foreign key (product_id) references product(id),
